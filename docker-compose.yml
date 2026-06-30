@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  voice-lead-qualifier:
+    build: .
+    image: voice-lead-qualifier:latest
+    container_name: voice-lead-qualifier
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./logs:/app/logs
+      - ./exports:/app/exports
+      - ./.env:/app/.env:ro
+    environment:
+      - APP_ENV=production
+    restart: unless-stopped
+    # Uncomment to pass through host audio on Linux (mic capture in container):
+    # devices:
+    #   - "/dev/snd:/dev/snd"
